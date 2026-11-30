@@ -1,5 +1,11 @@
 # @hyperse/hps-plugin-deploy
 
+## 1.0.2
+
+### Patch Changes
+
+- [`f8817b6`](https://github.com/hyperse-io/hps/commit/f8817b64d4e77f7f84c956d63e40635257f50b6c) Thanks [@tianyingchun](https://github.com/tianyingchun)! - Hardening Aliyun OSS upload: binary-safe Buffer body, PUT timeout, retry on transient network failures, and continue upload when CDN HEAD existence check fails.
+
 ## 1.0.1
 
 ### Patch Changes

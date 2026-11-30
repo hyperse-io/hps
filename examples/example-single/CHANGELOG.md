@@ -1,5 +1,16 @@
 # @example/example-single
 
+## 0.0.14
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @hyperse/hps@1.0.5
+  - @hyperse/hps-plugin-mock@1.0.5
+  - @hyperse/hps-plugin-serve@1.0.5
+  - @hyperse/hps-srv-rspack@1.0.5
+  - @hyperse/hps-plugin-build@1.0.5
+
 ## 0.0.13
 
 ### Patch Changes

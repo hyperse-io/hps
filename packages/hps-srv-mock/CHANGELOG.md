@@ -1,5 +1,15 @@
 # @hyperse/hps-srv-mock
 
+## 1.0.5
+
+### Patch Changes
+
+- [#81](https://github.com/hyperse-io/hps/pull/81) [`c73f153`](https://github.com/hyperse-io/hps/commit/c73f153174484ad2c90e81bd24dafa022843a411) Thanks [@marklai1998](https://github.com/marklai1998)! - Replace the unmaintained `express-mung` with `express-response-middleware`.
+
+  `createJsonResTransformer` now uses `jsonMiddleware` from `express-response-middleware`
+  and keeps the previous behaviour of skipping error responses (`statusCode >= 400`).
+  `@types/express-mung` is no longer needed since the new package ships its own types.
+
 ## 1.0.4
 
 ### Patch Changes
