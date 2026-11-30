@@ -159,7 +159,12 @@ export class AliyunAssetDeployStrategy implements AssetDeployStrategy {
       }
     } catch (error) {
       spinner.error();
-      throw error;
+      const message = error instanceof Error ? error.message : String(error);
+      const wrapped = new Error(
+        `[${this.name}] Failed uploading ${relativePathWithPrefix}: ${message}`
+      );
+      (wrapped as Error & { cause?: unknown }).cause = error;
+      throw wrapped;
     }
   }
 }

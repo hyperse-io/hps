@@ -9,9 +9,10 @@ export interface RemoteFileCheckOptions {
 }
 
 /**
- * Default timeout for remote file checks (5 seconds)
+ * Default timeout for remote file checks (10 seconds).
+ * Existence probe should fail fast so upload can proceed.
  */
-const DEFAULT_TIMEOUT = 1000 * 60; // 1 minute
+const DEFAULT_TIMEOUT = 1000 * 10;
 
 /**
  * Checks if a file exists on a remote server by making a HEAD request
