@@ -1,5 +1,12 @@
 # @hyperse/hps-srv-rspack
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies [[`c73f153`](https://github.com/hyperse-io/hps/commit/c73f153174484ad2c90e81bd24dafa022843a411)]:
+  - @hyperse/hps-srv-mock@1.0.5
+
 ## 1.0.4
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @hyperse/hps-plugin-build
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @hyperse/hps-srv-rspack@1.0.5
+
 ## 1.0.4
 
 ### Patch Changes
