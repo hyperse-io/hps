@@ -1,5 +1,16 @@
 # @example/example-single
 
+## 0.0.15
+
+### Patch Changes
+
+- Updated dependencies [[`edb08d3`](https://github.com/hyperse-io/hps/commit/edb08d3ed006c20f3b68d2aa803818528e624602)]:
+  - @hyperse/hps-srv-rspack@1.0.6
+  - @hyperse/hps@1.0.6
+  - @hyperse/hps-plugin-build@1.0.6
+  - @hyperse/hps-plugin-serve@1.0.6
+  - @hyperse/hps-plugin-mock@1.0.6
+
 ## 0.0.14
 
 ### Patch Changes

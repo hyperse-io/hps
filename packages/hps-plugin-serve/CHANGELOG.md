@@ -1,5 +1,13 @@
 # @hyperse/hps-plugin-serve
 
+## 1.0.6
+
+### Patch Changes
+
+- Updated dependencies [[`edb08d3`](https://github.com/hyperse-io/hps/commit/edb08d3ed006c20f3b68d2aa803818528e624602), [`df79ae8`](https://github.com/hyperse-io/hps/commit/df79ae8e57a6f5fd2fc173bc93883491534e2903)]:
+  - @hyperse/hps-srv-rspack@1.0.6
+  - @hyperse/hps-srv-mock@1.0.6
+
 ## 1.0.5
 
 ### Patch Changes

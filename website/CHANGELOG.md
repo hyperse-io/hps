@@ -1,5 +1,19 @@
 # @hyperse/hps-website
 
+## 0.1.1
+
+### Patch Changes
+
+- [`edb08d3`](https://github.com/hyperse-io/hps/commit/edb08d3ed006c20f3b68d2aa803818528e624602) Thanks [@tianyingchun](https://github.com/tianyingchun)! - Migrate the docs site to the Fumadocs MDX 16 Macro API.
+
+  `fumadocs-mdx@16` removed the `fumadocs-mdx` CLI and `postInstall()`, which made
+  `yarn install` fail during the `postinstall` step with `command not found:
+fumadocs-mdx`. Collections are now defined in app code with `defineDocs` from
+  `fumadocs-mdx/macro`, and `source.config.ts` holds only the global MDX options.
+
+  The docs collection keeps `docs: { async: false }` so every page is still loaded
+  upfront, which preserves the existing render paths.
+
 ## 0.1.0
 
 ### Minor Changes
