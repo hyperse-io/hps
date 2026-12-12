@@ -1,5 +1,33 @@
 # @hyperse/hps-srv-mock
 
+## 1.0.6
+
+### Patch Changes
+
+- [`edb08d3`](https://github.com/hyperse-io/hps/commit/edb08d3ed006c20f3b68d2aa803818528e624602) Thanks [@tianyingchun](https://github.com/tianyingchun)! - Add `trustedEditor: 'grok-build'` support for the code inspector, and upgrade the
+  `@hyperse/inspector-*` / rspack toolchain dependencies.
+
+  `@hyperse/inspector-common@2.1.0` adds the `GrokBuild` trusted editor. Because
+  `grok-build` is not part of the hard-coded argument map in `launch-editor`, the
+  middleware now launches it with `-r -g <file>:<line>:<column>` so the caret lands
+  on the inspected source position instead of the top of the file.
+
+  `@graphql-codegen/cli@8` types `generate()` as `Promise<FileOutput[] | void>`
+  (it resolves with no value in watch mode), so `parseAstSchema` now defaults the
+  result to an empty list.
+
+- [`df79ae8`](https://github.com/hyperse-io/hps/commit/df79ae8e57a6f5fd2fc173bc93883491534e2903) Thanks [@tianyingchun](https://github.com/tianyingchun)! - test: run the suite directly against TypeScript sources
+
+  The `http-mock-serve` suite loads mock bundles through Node's native
+  `import()`, which bypasses Vite's resolver and resolved the package entry
+  `index.js` -> `./dist/index.js`. The CI test job only installs dependencies
+  and never builds, so the suite failed on a clean checkout with
+  `Cannot find module '.../hps-srv-mock/dist/index.js'`.
+
+  The Vitest config now selects the `source` export condition (both for Node
+  and for Vite's SSR resolver) and registers `@hyperse/ts-node` in the worker,
+  so the suites resolve `src/index.ts` and pass without a prior build.
+
 ## 1.0.5
 
 ### Patch Changes
