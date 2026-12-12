@@ -2,13 +2,9 @@ import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
 import { remarkMdxMermaid } from 'fumadocs-core/mdx-plugins/remark-mdx-mermaid';
 import { remarkNpm } from 'fumadocs-core/mdx-plugins/remark-npm';
 import { remarkSteps } from 'fumadocs-core/mdx-plugins/remark-steps';
-import { defineConfig, defineDocs } from 'fumadocs-mdx/config';
+import { defineConfig } from 'fumadocs-mdx/config';
 import { transformerTwoslash } from 'fumadocs-twoslash';
 import { remarkAutoTypeTable } from 'fumadocs-typescript';
-
-export const docs = defineDocs({
-  dir: 'content/docs',
-});
 
 export default defineConfig({
   mdxOptions: {

@@ -128,10 +128,13 @@ export class GraphqlEndpointManager {
       },
     };
     try {
-      const result: Types.FileOutput[] = await generate({
-        overwrite: true,
-        generates,
-      });
+      // `generate` resolves with `void` in watch mode, so default to an empty
+      // list before mapping over the results.
+      const result: Types.FileOutput[] =
+        (await generate({
+          overwrite: true,
+          generates,
+        })) ?? [];
       const filePaths = result.map((result) => result.filename);
       this.hasParsedAstSchema = filePaths.includes(this.astSchemaFilePath);
       if (!this.hasParsedAstSchema) {

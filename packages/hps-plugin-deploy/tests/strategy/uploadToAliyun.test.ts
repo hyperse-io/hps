@@ -142,11 +142,14 @@ describe('uploadToAliyun', () => {
       { ...baseConfig(), maxAttempts: 2 },
       createLogger()
     );
-    const assertion = await expect(pending).rejects.toThrow(
+    // `pending` cannot settle until the fake-timer backoff runs, so mark the
+    // rejection as handled (avoiding an unhandled rejection) and assert after
+    // advancing timers. The assertion itself is awaited normally.
+    void pending.catch(() => {});
+    await vi.runAllTimersAsync();
+    await expect(pending).rejects.toThrow(
       /Failed to upload .* after 2 attempt/
     );
-    await vi.runAllTimersAsync();
-    await assertion;
   });
 
   it('does not retry non-retryable HTTP 403', async () => {
