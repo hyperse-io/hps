@@ -83,6 +83,7 @@
   },
   "devDependencies": {
     "@hyperse/eslint-config-hyperse": "^2.1.0",
+    "@hyperse/ts-node": "^1.2.0",
     "@hyperse/wizard": "^1.0.7",
     "@types/listr": "^0.14.10",
     "@types/node": "^26.6.12",
