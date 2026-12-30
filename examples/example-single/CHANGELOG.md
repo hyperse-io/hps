@@ -1,5 +1,12 @@
 # @example/example-single
 
+## 0.0.16
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @hyperse/hps@1.0.7
+
 ## 0.0.15
 
 ### Patch Changes
