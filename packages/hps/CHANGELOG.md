@@ -1,5 +1,12 @@
 # @hyperse/hps
 
+## 1.0.7
+
+### Patch Changes
+
+- Updated dependencies [[`79dd6d8`](https://github.com/hyperse-io/hps/commit/79dd6d83a0fc138b19fc74131b1028bc0c2f8008)]:
+  - @hyperse/hps-plugin-deploy@1.0.3
+
 ## 1.0.6
 
 ### Patch Changes
