@@ -75,13 +75,14 @@ describe('uploadToAliyun', () => {
   it('PUTs raw Buffer body and Content-MD5 of bytes', async () => {
     const bodies: Buffer[] = [];
     const md5Headers: string[] = [];
+    const sentHeaders: Record<string, string>[] = [];
 
     globalThis.fetch = vi.fn(async (_url, init) => {
       const body = init?.body as Buffer;
       bodies.push(Buffer.from(body));
-      md5Headers.push(
-        String((init?.headers as Record<string, string>)['Content-MD5'])
-      );
+      const headers = init?.headers as Record<string, string>;
+      sentHeaders.push(headers);
+      md5Headers.push(String(headers['Content-MD5']));
       return new Response(null, { status: 200 });
     }) as typeof fetch;
 
@@ -100,6 +101,13 @@ describe('uploadToAliyun', () => {
       .update(Buffer.from([0x48, 0x69, 0xff, 0x00, 0x21]))
       .digest('base64');
     expect(md5Headers[0]).toBe(expectedMd5);
+    // Fetch sets Content-Length from the body; sending it explicitly breaks
+    // Node 22 fetch + nested undici 8 with "invalid content-length header".
+    expect(
+      Object.keys(sentHeaders[0]!).some(
+        (key) => key.toLowerCase() === 'content-length'
+      )
+    ).toBe(false);
   });
 
   it('retries transient fetch failed then succeeds', async () => {

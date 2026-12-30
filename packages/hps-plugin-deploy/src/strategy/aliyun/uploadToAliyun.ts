@@ -97,12 +97,14 @@ const generateAuthHeaders = (
     .update(stringToSign)
     .digest('base64');
 
+  // Do not set `Content-Length` manually: Fetch/undici computes it from the
+  // body, and newer undici versions reject an explicit header mismatch
+  // ("invalid content-length header"). OSS V1 signing does not include it.
   return {
     Authorization: `OSS ${accessKeyId}:${signature}`,
     'Content-Type': contentType,
     'Content-MD5': contentMd5,
     Date: date,
-    'Content-Length': String(fileData.byteLength),
   };
 };
 
